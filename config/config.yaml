@@ -1,0 +1,33 @@
+# ML Framework Configuration
+
+data:
+  train_file: "training_data.csv"
+  required_columns:
+    - "ALEXA_RANK"
+    - "EMPLOYEE_RANGE"
+    - "INDUSTRY"
+    - "is_customer"
+
+preprocessing:
+  missing_values:
+    ALEXA_RANK: "median"
+    EMPLOYEE_RANGE: "Unknown"
+    INDUSTRY: "Unknown"
+  
+  categorical_encoding:
+    EMPLOYEE_RANGE: "ordinal"
+    INDUSTRY: "onehot"
+
+training:
+  target_column: "is_customer"
+  test_size: 0.2
+  random_state: 42
+  
+models:
+  types:
+    - "logistic_regression"
+    - "random_forest"
+
+tracking:
+  use_mlflow: true
+  experiment_name: "hubspot_customer_prediction"
